@@ -270,6 +270,9 @@ class ScreenRecordPermissionContentManager(
     }
 
     private fun hasHevcHwEncoder(): Boolean {
+        if (!containerView.resources.getBoolean(R.bool.config_screenRecorderSupportsHevc)) {
+            return false
+        }
         val mediaCodecList = MediaCodecList(MediaCodecList.REGULAR_CODECS)
 
         for (codecInfo in mediaCodecList.getCodecInfos()) {

@@ -1268,4 +1268,6 @@
 
     <!-- Whether a fingerprint rejected in AOD wakes the display. -->
     <bool name="config_wakeOnAodFingerprintFailure">true</bool>
+    <!-- Devices with incompatible HEVC surface recording can retain AVC recording. -->
+    <bool name="config_screenRecorderSupportsHevc">true</bool>
 </resources>

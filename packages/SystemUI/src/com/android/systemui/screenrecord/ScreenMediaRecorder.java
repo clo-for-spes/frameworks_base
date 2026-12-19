@@ -145,7 +145,8 @@ public class ScreenMediaRecorder {
         mDisplayId = displayId;
         mLowQuality = lowQuality;
         mLongerDuration = longerDuration;
-        mHEVC = hevc;
+        mHEVC = hevc && mContext.getResources().getBoolean(
+                com.android.systemui.res.R.bool.config_screenRecorderSupportsHevc);
         mMaxRefreshRate = mContext.getResources().getInteger(
                 com.android.systemui.res.R.integer.config_screenRecorderMaxFramerate);
         mAvcProfileLevel = mContext.getResources().getString(
@@ -161,7 +162,8 @@ public class ScreenMediaRecorder {
     }
 
     public void setHEVC(boolean hevc) {
-        mHEVC = hevc;
+        mHEVC = hevc && mContext.getResources().getBoolean(
+                com.android.systemui.res.R.bool.config_screenRecorderSupportsHevc);
     }
 
     private void prepare() throws IOException, RemoteException, RuntimeException {
@@ -306,7 +308,8 @@ public class ScreenMediaRecorder {
     private VideoParameters getSupportedSize(final int screenWidth, final int screenHeight,
             int refreshRate)
             throws IOException {
-        String videoType = MediaFormat.MIMETYPE_VIDEO_AVC;
+        String videoType = mHEVC ? MediaFormat.MIMETYPE_VIDEO_HEVC
+                : MediaFormat.MIMETYPE_VIDEO_AVC;
 
         // Get max size from the encoder,
         // implicitly decoder supports this size and
